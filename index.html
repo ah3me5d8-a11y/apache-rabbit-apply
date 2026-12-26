@@ -3,86 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apache 🚀 | شغل توصيل مع رابيت في مصر</title>
+<title>Apache 🚀 | قدّم على شغل توصيل رابيت</title>
+<meta name="description" content="شوف تفاصيل كل منطقة متاحة وعرض الساعات، وسجّل بياناتك وقدّم على شغل توصيل رابيت. الوسيلة: مكنة بس.">
 <style>
-body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:20px}
-main{max-width:560px;margin:auto;background:#1e293b;border-radius:20px;padding:24px;box-shadow:0 10px 40px #0008}
-h1{font-size:26px;margin:0 0 8px}.sub{color:#cbd5e1;line-height:1.8}
+:root{--bg:#0b1220;--card:#16213a;--card2:#1c2a4a;--line:#2b3d63;--txt:#f8fafc;--mut:#b6c2da;--grn:#22c55e;--grn2:#16a34a;--yel:#facc15;--red:#fca5a5}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d3a2a 0,transparent 60%),radial-gradient(800px 500px at 10% 0,#1e2a52 0,transparent 55%),var(--bg);color:var(--txt);margin:0;padding:18px 14px 40px;line-height:1.7}
+.wrap{max-width:980px;margin:auto}
+header{text-align:center;padding:26px 10px 8px}
+.logo{font-size:44px;line-height:1}
+h1{font-size:30px;margin:10px 0 6px}
+.sub{color:var(--mut);max-width:640px;margin:0 auto}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.badge{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.badge b{color:var(--grn)}
+h2{font-size:22px;margin:30px 0 4px}
+.hint{color:var(--mut);margin:0 0 14px;font-size:15px}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.zone{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:border-color .15s,transform .15s;text-align:right;width:100%;color:var(--txt);font:inherit}
+.zone:hover{border-color:#3f5a8f}
+.zone.sel{border-color:var(--grn);background:linear-gradient(180deg,#17301f,var(--card))}
+.zone h3{margin:0 0 2px;font-size:20px}
+.zone .pay{color:var(--yel);font-weight:900;font-size:17px}
+.zone ul{margin:10px 0 0;padding:0;list-style:none;color:var(--mut);font-size:14.5px}
+.zone li{padding:2px 0}
+.zone li b{color:var(--txt)}
+.zone .pick{margin-top:12px;font-weight:800;color:var(--grn);font-size:14px}
+.zone.sel .pick::after{content:" ✓ مختارة"}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+.panel h3{margin:0 0 8px;font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mut);width:46%}
+td:last-child{font-weight:800}
+form{margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:25px}}
 label{display:block;margin:16px 0 6px;font-weight:700}
-input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px}
-.fixed{background:#14532d;border:1px solid #22c55e;padding:13px;border-radius:12px;font-weight:800}
-button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:#22c55e;color:#052e16;font-size:19px;font-weight:900;cursor:pointer}
-.note{color:#94a3b8;font-size:13px;line-height:1.7;margin-top:14px}
-.err{color:#fca5a5;font-weight:700;min-height:24px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0d1730;color:#fff;font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--grn);border-color:transparent}
+.fixed{background:#14532d;border:1px solid var(--grn);padding:13px;border-radius:12px;font-weight:800}
+.check{display:flex;gap:10px;align-items:flex-start;background:#0d1730;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:16px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--grn)}
+.err{color:var(--red);font-weight:800;min-height:26px;margin-top:12px}
+button.submit{width:100%;margin-top:10px;padding:17px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--grn),var(--grn2));color:#04150a;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit}
+button.submit:disabled{opacity:.55;cursor:wait}
+.note{color:#8fa1c0;font-size:13px;margin-top:16px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{color:var(--grn);font-size:18px}
+.step p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
 </style>
 </head>
 <body>
-<main>
-<h1>Apache 🚀 شغل توصيل مع رابيت في مصر</h1>
-<p class="sub">قدّم دلوقتي، وطلبك هيتسجل وهيتبعت على واتساب مباشرة. الوسيلة المطلوبة: <b>مكنة بس</b>.</p>
-<form id="f">
-<label>الاسم</label>
-<input id="name" autocomplete="name" placeholder="اسمك">
-<label>رقم الموبايل (واتساب) *</label>
-<input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-<label>ساكن فين؟ *</label>
-<input id="home" placeholder="المنطقة اللي ساكن فيها" required>
-<label>منطقة الشغل اللي عايزها *</label>
-<select id="area" required>
-<option value="">اختر المنطقة</option>
-<option>المقطم</option><option>المعادي</option><option>مدينة نصر</option>
-<option>أكتوبر</option><option>التجمع</option><option>الشيخ زايد</option>
-<option>الدقي</option><option>أخرى</option>
-</select>
-<label>الشيفت المفضل *</label>
-<select id="shift" required>
-<option value="">اختر الشيفت</option>
-<option>5 ساعات</option><option>9 ساعات</option><option>12 ساعة</option>
-</select>
-<label>وسيلة التنقل</label>
-<div class="fixed">🏍️ مكنة بس</div>
-<label><input type="checkbox" id="bike" style="width:auto"> عندي مكنة جاهزة للشغل *</label>
-<label>الرخص</label>
-<select id="license">
-<option>رخصة قيادة ورخصة مكنة جاهزين</option>
-<option>رخصة قيادة بس</option>
-<option>رخصة مكنة بس</option>
-<option>لسه هجهّز الرخص</option>
-</select>
-<label>الورق الجاهز معاك</label>
-<textarea id="papers" rows="3" placeholder="اكتب الورق الجاهز معاك دلوقتي"></textarea>
-<label>تقدر تبدأ إمتى؟</label>
-<input id="start" placeholder="مثال: من بكرة">
-<div class="err" id="err"></div>
-<button type="submit">🚀 ابعت الطلب على واتساب</button>
+<div class="wrap">
+<header>
+  <div class="logo">🚀</div>
+  <h1>Apache — شغل توصيل مع رابيت</h1>
+  <p class="sub">شوف تفاصيل كل منطقة متاحة وعرض الساعات، اختار منطقتك وشيفتك، وسجّل بياناتك وقدّم على طول. طلبك هيتسجل وهيتبعت واتساب مباشرة.</p>
+  <div class="badges">
+    <span class="badge">🏍️ الوسيلة: <b>مكنة بس</b></span>
+    <span class="badge">💵 قبض أوردرات + قبض ساعات ثابت</span>
+    <span class="badge">🎁 بونص أسبوعي</span>
+  </div>
+</header>
+
+<div class="steps">
+  <div class="step"><b>١ — اختار المنطقة</b><p>راجع أجر الأوردر والبونص وقبض الساعات لكل منطقة تحت.</p></div>
+  <div class="step"><b>٢ — سجّل بياناتك</b><p>الاسم والموبايل والسكن والشيفت والرخص والورق الجاهز.</p></div>
+  <div class="step"><b>٣ — وافق وابعت</b><p>أكّد إنك قريت التفاصيل وموافق عليها، وابعت الطلب.</p></div>
+</div>
+
+<h2>📍 المناطق المتاحة وتفاصيل كل منطقة</h2>
+<p class="hint">دوس على المنطقة اللي عايز تشتغل فيها عشان تتحدد في طلبك.</p>
+<div class="zones" id="zones"></div>
+
+<div class="panel" id="details" hidden>
+  <h3 id="dTitle"></h3>
+  <table id="dTable"></table>
+</div>
+
+<h2>📝 سجّل بياناتك وقدّم</h2>
+<p class="hint">املا البيانات دي، وبعد ما تبعت هنكلمك على واتساب لإكمال التقديم.</p>
+<form id="f" novalidate>
+  <div class="grid">
+    <div><label for="name">الاسم بالكامل *</label><input id="name" autocomplete="name" placeholder="اسمك بالكامل" required></div>
+    <div><label for="phone">رقم الموبايل (واتساب) *</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
+    <div><label for="home">ساكن فين؟ *</label><input id="home" placeholder="المنطقة اللي ساكن فيها" required></div>
+    <div><label for="area">منطقة الشغل اللي اخترتها *</label><select id="area" required></select></div>
+    <div><label for="shift">عرض الساعات (الشيفت) *</label>
+      <select id="shift" required>
+        <option value="">اختر الشيفت</option>
+        <option>9 ساعات</option>
+        <option>12 ساعة</option>
+      </select></div>
+    <div><label for="days">أيام الشغل في الأسبوع *</label>
+      <select id="days" required>
+        <option value="">اختر عدد الأيام</option>
+        <option>7 أيام</option>
+        <option>6 أيام</option>
+      </select></div>
+  </div>
+
+  <label>وسيلة التنقل</label>
+  <div class="fixed">🏍️ مكنة بس</div>
+  <label class="check"><input type="checkbox" id="bike"> <span>عندي مكنة جاهزة للشغل *</span></label>
+
+  <div class="grid">
+    <div><label for="license">الرخص</label>
+      <select id="license">
+        <option>رخصة قيادة ورخصة مكنة جاهزين</option>
+        <option>رخصة قيادة بس</option>
+        <option>رخصة مكنة بس</option>
+        <option>لسه هجهّز الرخص</option>
+      </select></div>
+    <div><label for="start">تقدر تبدأ إمتى؟</label><input id="start" placeholder="مثال: من بكرة"></div>
+  </div>
+  <label for="papers">الورق الجاهز معاك</label>
+  <textarea id="papers" rows="3" placeholder="اكتب الورق الجاهز معاك دلوقتي"></textarea>
+
+  <label class="check"><input type="checkbox" id="agree"> <span id="agreeText">قريت تفاصيل المنطقة والشيفت اللي اخترتهم وموافق عليها، وبياناتي صحيحة وجاهز أكمل التقديم. *</span></label>
+
+  <div class="err" id="err" role="alert"></div>
+  <button class="submit" id="submitBtn" type="submit">🚀 ابعت طلب التقديم</button>
 </form>
-<p class="note">Apache منصة توظيف مستقلة وليست الموقع الرسمي لشركة رابيت (Rabbit).</p>
-</main>
+
+<p class="note">Apache منصة توظيف مستقلة وليست الموقع الرسمي لشركة رابيت (Rabbit). الأرقام المعروضة هي تفاصيل العرض المعلن لكل منطقة، والتأكيد النهائي عند إكمال التقديم.</p>
+</div>
+
 <script>
-// رقم واتساب استقبال الطلبات بصيغة دولية من غير + أو مسافات، مثال: 2010xxxxxxxx
+// رقم واتساب استقبال الطلبات بصيغة دولية من غير + أو مسافات
 const WHATSAPP_NUMBER = "201207513711";
 // Supabase: الطلب يتسجل في جدول applications، والصفحة تقدر تسجّل بس ومش تقرأ الطلبات
 const SUPABASE_URL = "https://hwrczvnybbjgazwlkxzt.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_abklV9y-H3N9KvmtVmZETA_Wa-qNngq";
+
+// تفاصيل المناطق كما أُعلنت بالضبط — أي بند غير مذكور في الإعلان يظهر «غير مذكور في الإعلان»
+const ZONES = [
+  { name:"زايد ودريم", order:25, second:13, extra:"2 جنيه (و1 جنيه للأوردر الساقط)",
+    bonus:"90 أوردر → +3 جنيه على كل أوردر · 110 أوردر → +6 جنيه على كل أوردر",
+    h12:"2688 جنيه (7 أيام) أو 2304 جنيه (6 أيام)", h9:"2016 جنيه (7 أيام) أو 1728 جنيه (6 أيام)",
+    pay:"قبض يومي للأوردرات + قبض ساعات ثابت أسبوعي" },
+  { name:"التجمع والرحاب وميفيدا", order:25, second:null, extra:"2 جنيه",
+    bonus:"110 أوردر → +3 جنيه على كل أوردر · 130 أوردر → +6 جنيه على كل أوردر",
+    h12:"2688 جنيه (7 أيام) أو 2304 جنيه (6 أيام)", h9:"2016 جنيه (7 أيام) أو 1728 جنيه (6 أيام)",
+    pay:"قبض يومي للأوردرات + قبض ساعات ثابت أسبوعي" },
+  { name:"أكتوبر", order:23, second:13, extra:"2 جنيه (و1 جنيه للأوردر الساقط)",
+    bonus:"90 أوردر → +3 جنيه على كل أوردر · 110 أوردر → +6 جنيه على كل أوردر",
+    h12:"2436 جنيه (7 أيام) أو 2088 جنيه (6 أيام)", h9:"1827 جنيه (7 أيام) أو 1566 جنيه (6 أيام)",
+    pay:"قبض يومي للأوردرات + قبض ساعات ثابت أسبوعي" },
+  { name:"مدينة نصر ومصر الجديدة", order:20, second:9, extra:"2 جنيه (و1 جنيه للأوردر الساقط)",
+    bonus:"100 أوردر → +3 جنيه على كل أوردر · 120 أوردر → +6 جنيه على كل أوردر",
+    h12:"2352 جنيه (7 أيام) أو 2016 جنيه (6 أيام)", h9:"1764 جنيه (7 أيام) أو 1512 جنيه (6 أيام)",
+    pay:"قبض يومي للأوردرات + قبض ساعات ثابت أسبوعي" },
+  { name:"المقطم", order:20, second:9, extra:"2 جنيه (و1 جنيه للأوردر الساقط)",
+    bonus:"80 أوردر → +3 جنيه على كل أوردر · 100 أوردر → +6 جنيه على كل أوردر",
+    h12:"2352 جنيه (7 أيام) أو 2016 جنيه (6 أيام)", h9:"1764 جنيه (7 أيام) أو 1512 جنيه (6 أيام)",
+    pay:"قبض يومي للأوردرات + قبض ساعات ثابت أسبوعي" },
+  { name:"الدقي والمعادي", order:18, second:null, extra:"2 جنيه",
+    bonus:"100 أوردر → +3 جنيه على كل أوردر · 120 أوردر → +6 جنيه على كل أوردر",
+    h12:"2268 جنيه (7 أيام) أو 1944 جنيه (6 أيام)", h9:"1701 جنيه (7 أيام) أو 1458 جنيه (6 أيام)",
+    pay:"قبض ثابت أسبوعي + قبض من الأوردرات + بونص أسبوعي" },
+];
+
 const $ = id => document.getElementById(id);
+const zonesEl = $("zones"), areaSel = $("area");
+
+areaSel.innerHTML = '<option value="">اختر المنطقة</option>' +
+  ZONES.map(z => `<option>${z.name}</option>`).join("");
+
+function zoneRows(z){
+  return [
+    ["الأوردر الناجح (أول 3 كم)", z.order + " جنيه"],
+    ["الأوردر التاني", z.second ? z.second + " جنيه" : "غير مذكور في الإعلان"],
+    ["الكيلو الإضافي", z.extra],
+    ["البونص الأسبوعي", z.bonus],
+    ["قبض ساعات شيفت 12 ساعة (أسبوعي)", z.h12],
+    ["قبض ساعات شيفت 9 ساعات (أسبوعي)", z.h9],
+    ["نظام القبض", z.pay],
+    ["وسيلة التنقل", "مكنة بس 🏍️"],
+  ];
+}
+
+zonesEl.innerHTML = ZONES.map((z,i) => `
+  <button type="button" class="zone" data-i="${i}" aria-pressed="false">
+    <h3>📍 ${z.name}</h3>
+    <div class="pay">الأوردر ${z.order} جنيه${z.second ? " · التاني " + z.second + " جنيه" : ""}</div>
+    <ul>
+      <li>شيفت 12 ساعة: <b>${z.h12.split(" أو ")[0]} أسبوعيًا</b></li>
+      <li>شيفت 9 ساعات: <b>${z.h9.split(" أو ")[0]} أسبوعيًا</b></li>
+      <li>البونص: <b>${z.bonus}</b></li>
+    </ul>
+    <div class="pick">اختر المنطقة دي</div>
+  </button>`).join("");
+
+function selectZone(i, scroll){
+  const z = ZONES[i];
+  document.querySelectorAll(".zone").forEach((el,j)=>{
+    el.classList.toggle("sel", j===i);
+    el.setAttribute("aria-pressed", j===i ? "true" : "false");
+  });
+  areaSel.value = z.name;
+  $("details").hidden = false;
+  $("dTitle").textContent = "تفاصيل منطقة " + z.name;
+  $("dTable").innerHTML = zoneRows(z).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+  $("agreeText").textContent = `قريت تفاصيل منطقة ${z.name} (الأوردر ${z.order} جنيه${z.second ? "، التاني " + z.second + " جنيه" : ""}) والشيفت اللي اخترته وموافق عليها، وبياناتي صحيحة وجاهز أكمل التقديم. *`;
+  if (scroll) $("details").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+zonesEl.addEventListener("click", e=>{
+  const b = e.target.closest(".zone"); if(!b) return;
+  selectZone(+b.dataset.i, false);
+});
+areaSel.addEventListener("change", ()=>{
+  const i = ZONES.findIndex(z=>z.name===areaSel.value);
+  if (i>=0) selectZone(i, false);
+});
+
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
+  const err = $("err"); err.textContent = "";
+  const name = $("name").value.trim();
   const phone = $("phone").value.replace(/\D/g,"");
-  if (!/^01\d{9}$/.test(phone)) { $("err").textContent = "اكتب رقم موبايل صحيح 11 رقم ويبدأ بـ 01"; return; }
-  if (!$("bike").checked) { $("err").textContent = "الشغل ده للمكنة بس، أكّد إن عندك مكنة جاهزة"; return; }
-  if (!WHATSAPP_NUMBER) { $("err").textContent = "رقم واتساب الاستقبال لسه ما اتركّبش في الصفحة"; return; }
+  const home = $("home").value.trim();
+  const area = areaSel.value, shift = $("shift").value, days = $("days").value;
+  if (!name) { err.textContent = "اكتب اسمك بالكامل"; return; }
+  if (!/^01\d{9}$/.test(phone)) { err.textContent = "اكتب رقم موبايل صحيح 11 رقم ويبدأ بـ 01"; return; }
+  if (!home) { err.textContent = "اكتب إنت ساكن فين"; return; }
+  if (!area) { err.textContent = "اختر منطقة الشغل من المناطق المتاحة فوق"; return; }
+  if (!shift) { err.textContent = "اختر عرض الساعات (الشيفت)"; return; }
+  if (!days) { err.textContent = "اختر عدد أيام الشغل في الأسبوع"; return; }
+  if (!$("bike").checked) { err.textContent = "الشغل ده للمكنة بس، أكّد إن عندك مكنة جاهزة"; return; }
+  if (!$("agree").checked) { err.textContent = "لازم توافق على تفاصيل المنطقة والشيفت قبل ما تبعت الطلب"; return; }
+
+  const z = ZONES.find(x=>x.name===area);
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "⏳ جاري إرسال الطلب...";
   const msg = [
     "طلب تقديم شغل توصيل — Apache / رابيت",
-    "الاسم: " + ($("name").value.trim() || "—"),
+    "الاسم: " + name,
     "رقم الموبايل: " + phone,
-    "السكن: " + $("home").value.trim(),
-    "منطقة الشغل: " + $("area").value,
-    "الشيفت: " + $("shift").value,
-    "وسيلة التنقل: مكنة بس",
+    "السكن: " + home,
+    "منطقة الشغل: " + area,
+    "الشيفت: " + shift + " — " + days + " في الأسبوع",
+    "وسيلة التنقل: مكنة بس (عندي مكنة جاهزة ✓)",
     "الرخص: " + $("license").value,
     "الورق الجاهز: " + ($("papers").value.trim() || "—"),
-    "يقدر يبدأ: " + ($("start").value.trim() || "—")
-  ].join("\n");
+    "يقدر يبدأ: " + ($("start").value.trim() || "—"),
+    "✅ قريت تفاصيل المنطقة والشيفت وموافق عليها وجاهز أكمل التقديم",
+    z ? `تفاصيل المنطقة كما قرأها: الأوردر ${z.order} جنيه${z.second ? "، التاني " + z.second + " جنيه" : ""}، البونص: ${z.bonus}` : ""
+  ].filter(Boolean).join("\n");
+
   // سجّل في Supabase الأول، ولو التسجيل وقف لأي سبب كمّل واتساب عادي
   try {
     await fetch(SUPABASE_URL + "/rest/v1/applications", {
@@ -93,15 +262,17 @@ $("f").addEventListener("submit", async e => {
         "Prefer": "return=minimal"
       },
       body: JSON.stringify({
-        name: $("name").value.trim() || null,
+        name: name,
         phone: phone,
-        area: $("area").value,
-        shift: $("shift").value,
+        area: area,
+        shift: shift + " — " + days,
         transport: "موتوسيكل",
         experience: $("license").value,
         start_date: $("start").value.trim() || null,
         notes: $("papers").value.trim() || null,
-        payload: { home: $("home").value.trim(), license: $("license").value, papers: $("papers").value.trim() }
+        payload: { home: home, license: $("license").value, papers: $("papers").value.trim(),
+                   days: days, agreed_to_zone_details: true,
+                   zone_details: z ? { order: z.order, second_order: z.second, bonus: z.bonus } : null }
       })
     });
   } catch (_) { /* واتساب هو الأساس لو التسجيل وقف */ }
