@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قدّم مندوب توصيل — Rabbit | Apache</title>
-<meta name="description" content="شوف تفاصيل كل منطقة وشفتاتها وأجرها وبونصها، ولو موافق قدّم ببياناتك على طول. الوسيلة: مكنة بس.">
+<meta name="description" content="سيب رقم موبايلك وابدأ أول خطوة لشغل توصيل بمكنتك. شوف تفاصيل كل منطقة وشفتاتها وأجرها وبونصها، وباقي البيانات اختيارية.">
 <style>
 :root{--green:#004b36;--green2:#00684a;--lemon:#cdea45;--ink:#06281e;--card:#ffffff;--muted:#4b6359;--line:#d8e6de}
 *{box-sizing:border-box}
@@ -35,8 +35,8 @@ label{display:block;margin:16px 0 6px;font-weight:800}
 label:first-child{margin-top:0}
 input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #b9cec2;background:#fff;color:var(--ink);font-size:16px;font-family:inherit}
 .fixed{background:var(--green);color:#fff;border-radius:12px;padding:13px;font-weight:900;text-align:center}
-.check{display:flex;gap:10px;align-items:flex-start;background:#f7fbf7;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:14px;line-height:1.8;font-weight:700;cursor:pointer}
-.check input{width:22px;height:22px;flex:0 0 auto;margin-top:3px;accent-color:var(--green2)}
+.motivate{background:#f2fbe9;border:1px solid #cfe8b8;border-radius:12px;padding:12px 14px;line-height:1.9;font-weight:800;margin:0 0 6px}
+.optional{color:var(--muted);font-weight:700;font-size:14px}
 button.submit{width:100%;margin-top:20px;padding:17px;border:0;border-radius:14px;background:var(--lemon);color:var(--ink);font-size:20px;font-weight:900;cursor:pointer}
 .err{color:#b42318;font-weight:800;min-height:26px;margin-top:12px;line-height:1.7}
 .foot{color:var(--muted);font-size:13px;line-height:1.8;margin-top:16px;text-align:center}
@@ -48,46 +48,48 @@ button.submit{width:100%;margin-top:20px;padding:17px;border:0;border-radius:14p
 <div class="wrap">
 <span class="badge">🏍️ الوسيلة: مكنة بس</span>
 <h1>مطلوب مناديب توصيل — <b>Rabbit</b></h1>
-<p>شوف تفاصيل منطقتك والشفت والأجر والبونص الأول، ولو موافق على التفاصيل قدّم ببياناتك على طول. طلبك هيتسجل ويوصلنا جاهز، من غير لفّ ودوران.</p>
+<p>💪 فرصتك تبدأ دلوقتي! سيب رقم موبايلك بس وهنكلمك، وباقي البيانات اختيارية. خطوة صغيرة النهاردة ممكن تفتح لك باب شغل ثابت بمكنتك — شوف تفاصيل منطقتك والشفت والأجر والبونص، وقدّم على طول من غير لفّ ودوران.</p>
 </div>
 </header>
 <main>
-<h2>١) اختر المنطقة وشوف تفاصيلها</h2>
+<h2>١) شوف منطقتك وتفاصيلها <span class="optional">(اختياري)</span></h2>
 <div class="zones" id="zones"></div>
 <div class="details" id="details" hidden></div>
 
-<h2>٢) سجّل بياناتك</h2>
+<h2>٢) سيب رقمك وابدأ</h2>
 <form id="f">
-<label for="name">الاسم</label>
-<input id="name" autocomplete="name" placeholder="اسمك بالكامل">
+<p class="motivate">🚀 متأجلش فرصتك! رقم الموبايل بس هو المطلوب، وكل اللي بعده اختياري لو حابب تساعدنا نوصلك أسرع.</p>
 <label for="phone">رقم الموبايل (واتساب) *</label>
 <input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-<label for="home">ساكن فين؟ *</label>
-<input id="home" placeholder="المنطقة اللي ساكن فيها" required>
-<label for="shift">الشفت اللي عايزه *</label>
-<select id="shift" required></select>
-<label for="days">عدد أيام الشغل في الأسبوع *</label>
-<select id="days" required>
+<label for="name">الاسم <span class="optional">(اختياري)</span></label>
+<input id="name" autocomplete="name" placeholder="اسمك بالكامل">
+<label for="home">ساكن فين؟ <span class="optional">(اختياري)</span></label>
+<input id="home" placeholder="المنطقة اللي ساكن فيها">
+<label for="shift">الشفت اللي عايزه <span class="optional">(اختياري)</span></label>
+<select id="shift"><option value="">لسه بختار — كلمني وأنا أقرر</option></select>
+<label for="days">عدد أيام الشغل في الأسبوع <span class="optional">(اختياري)</span></label>
+<select id="days">
+<option value="">لسه بختار</option>
 <option value="7">7 أيام</option>
 <option value="6">6 أيام</option>
 </select>
 <label>وسيلة التنقل</label>
-<div class="fixed">🏍️ مكنة بس</div>
-<label for="license">الرخص</label>
+<div class="fixed">🏍️ مكنة بس — مكنتك هي بداية طريقك للشغل</div>
+<label for="license">الرخص <span class="optional">(اختياري)</span></label>
 <select id="license">
+<option value="">لسه هحدد</option>
 <option>رخصة قيادة ورخصة مكنة جاهزين</option>
 <option>رخصة قيادة بس</option>
 <option>رخصة مكنة بس</option>
 <option>لسه هجهّز الرخص</option>
 </select>
-<label for="papers">الورق الجاهز معاك</label>
+<label for="papers">الورق الجاهز معاك <span class="optional">(اختياري)</span></label>
 <textarea id="papers" rows="3" placeholder="اكتب الورق الجاهز معاك دلوقتي"></textarea>
-<label for="start">تقدر تبدأ إمتى؟</label>
+<label for="start">تقدر تبدأ إمتى؟ <span class="optional">(اختياري)</span></label>
 <input id="start" placeholder="مثال: من بكرة">
-<label class="check"><input type="checkbox" id="bike"><span>عندي مكنة جاهزة للشغل *</span></label>
-<label class="check"><input type="checkbox" id="agree"><span id="agreeText">قرأت تفاصيل المنطقة والشفت والأجر والبونص اللي فوق، وموافق عليها وجاهز أبدأ على أساسها *</span></label>
+<p class="motivate">💪 كل يوم تأجيل هو فرصة بتعدي — ابعت رقمك دلوقتي وخلي أول خطوة عليك، والباقي علينا.</p>
 <div class="err" id="err"></div>
-<button class="submit" type="submit">🚀 ابعت الطلب</button>
+<button class="submit" type="submit">🚀 ابدأ خطوتك وابعت الطلب</button>
 </form>
 <p class="foot">Apache مكتب توظيف مستقل، وليست الموقع الرسمي لشركة Rabbit. بياناتك بتتستخدم للتواصل معاك بخصوص الشغل ده بس.</p>
 </main>
@@ -141,42 +143,34 @@ function selectZone(z){
     el.children[1].textContent = detailsRows(z)[i][1];
   });
   d.querySelector(".note").textContent = "💰 " + z.note;
-  const shift = $("shift"); shift.innerHTML = "";
+  const shift = $("shift"); shift.innerHTML = '<option value="">لسه بختار — كلمني وأنا أقرر</option>';
   (z.shifts || ["5","9","12"]).forEach(s => {
     const o = document.createElement("option");
     o.value = s + " ساعات"; o.textContent = "شفت " + s + " ساعات";
     shift.appendChild(o);
   });
-  $("agreeText").textContent = "قرأت تفاصيل " + z.name + " والشفت والأجر والبونص اللي فوق، وموافق عليها وجاهز أبدأ على أساسها *";
   $("err").textContent = "";
 }
 
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
   const err = $("err");
-  if (!sel) { err.textContent = "اختر المنطقة الأول وشوف تفاصيلها"; window.scrollTo({top:0,behavior:"smooth"}); return; }
   const phone = $("phone").value.replace(/\D/g,"");
-  if (!/^01\d{9}$/.test(phone)) { err.textContent = "اكتب رقم موبايل صحيح 11 رقم ويبدأ بـ 01"; return; }
-  if (!$("home").value.trim()) { err.textContent = "اكتب إنت ساكن فين"; return; }
-  if (!$("bike").checked) { err.textContent = "الشغل ده للمكنة بس، أكّد إن عندك مكنة جاهزة"; return; }
-  if (!$("agree").checked) { err.textContent = "أكّد إنك قرأت تفاصيل المنطقة والشفت وموافق عليها"; return; }
+  if (!/^01\d{9}$/.test(phone)) { err.textContent = "اكتب رقم موبايل صحيح 11 رقم ويبدأ بـ 01 — ده بس المطلوب عشان نكلمك"; return; }
   const shift = $("shift").value, days = $("days").value;
-  const summary = detailsRows(sel).map(([k,v]) => "• " + k + ": " + v).join("\n");
+  const summary = sel ? detailsRows(sel).map(([k,v]) => "• " + k + ": " + v).join("\n") : "";
   const msg = [
     "طلب تقديم شغل توصيل — Apache / Rabbit",
-    "الاسم: " + ($("name").value.trim() || "—"),
     "رقم الموبايل: " + phone,
-    "السكن: " + $("home").value.trim(),
-    "منطقة الشغل: " + sel.name,
-    "الشفت: " + shift + " — " + days + " أيام في الأسبوع",
-    "وسيلة التنقل: مكنة بس (عندي مكنة جاهزة ✅)",
-    "الرخص: " + $("license").value,
+    "الاسم: " + ($("name").value.trim() || "—"),
+    "السكن: " + ($("home").value.trim() || "—"),
+    "منطقة الشغل: " + (sel ? sel.name : "لسه ما اختارش منطقة"),
+    "الشفت: " + (shift || "لسه بيختار") + (days ? " — " + days + " أيام في الأسبوع" : ""),
+    "وسيلة التنقل: مكنة بس 🏍️",
+    "الرخص: " + ($("license").value || "—"),
     "الورق الجاهز: " + ($("papers").value.trim() || "—"),
-    "يقدر يبدأ: " + ($("start").value.trim() || "—"),
-    "",
-    "✅ قرأت التفاصيل دي وموافق عليها:",
-    summary
-  ].join("\n");
+    "يقدر يبدأ: " + ($("start").value.trim() || "—")
+  ].concat(summary ? ["", "تفاصيل المنطقة اللي شافها:", summary] : []).join("\n");
   try {
     await fetch(SUPABASE_URL + "/rest/v1/applications", {
       method: "POST",
@@ -184,14 +178,14 @@ $("f").addEventListener("submit", async e => {
       body: JSON.stringify({
         name: $("name").value.trim() || null,
         phone: phone,
-        area: sel.name,
-        shift: shift,
+        area: sel ? sel.name : null,
+        shift: shift || null,
         transport: "موتوسيكل",
-        experience: $("license").value,
+        experience: $("license").value || null,
         start_date: $("start").value.trim() || null,
         notes: $("papers").value.trim() || null,
-        payload: { home: $("home").value.trim(), zone_id: sel.id, days: days, license: $("license").value,
-                   papers: $("papers").value.trim(), agreed_to_details: true, details_summary: summary }
+        payload: { home: $("home").value.trim(), zone_id: sel ? sel.id : null, days: days, license: $("license").value,
+                   papers: $("papers").value.trim(), agreed_to_details: false, details_summary: summary }
       })
     });
   } catch (_) { /* واتساب هو الأساس لو التسجيل وقف */ }
